@@ -8,22 +8,37 @@ declare module "react" {
 }
 
 type PromotionFormProps = {
-  campaign: "thanksgiving" | "blackfriday";
+  campaign: "thanksgiving" | "blackfriday" | "holiday2026";
+  showPromoCode?: boolean;
 };
 
-export default function PromotionForm({ campaign }: PromotionFormProps) {
-  const isThanksgiving = campaign === "thanksgiving";
+export default function PromotionForm({
+  campaign,
+  showPromoCode = false,
+}: PromotionFormProps) {
+  const campaignConfig = {
+    thanksgiving: {
+      pageClass: "tg-page",
+      formClass: "tg-form",
+      campaignId: "TG_CLIENTS_2026",
+      heading: "Refinance your current loan and get a $50 Gift Card!",
+    },
+    blackfriday: {
+      pageClass: "bf-page",
+      formClass: "bf-form",
+      campaignId: "BF_CLIENTS_2026",
+      heading: "Black Friday Bonus: Get a $50 Gift Card!",
+    },
+    holiday2026: {
+      pageClass: "holiday-page",
+      formClass: "holiday-form",
+      campaignId: "HOLIDAY_REFI_2026",
+      heading: "Explore Your Refinancing Options This Holiday Season",
+    },
+  };
 
-  const pageClass = isThanksgiving ? "tg-page" : "bf-page";
-  const formClass = isThanksgiving ? "tg-form" : "bf-form";
-
-  const campaignId = isThanksgiving
-    ? "TG_CLIENTS_2026"
-    : "BF_CLIENTS_2026";
-
-  const heading = isThanksgiving
-    ? "Refinance your current loan and get a $50 Gift Card!"
-    : "Black Friday Bonus: Get a $50 Gift Card!";
+  const { pageClass, formClass, campaignId, heading } =
+    campaignConfig[campaign];
 
   return (
     <div className={pageClass}>
@@ -56,6 +71,7 @@ export default function PromotionForm({ campaign }: PromotionFormProps) {
           type="text"
           name="Name_First"
           maxLength={255}
+          autoComplete="given-name"
           required
         />
 
@@ -65,6 +81,7 @@ export default function PromotionForm({ campaign }: PromotionFormProps) {
           type="text"
           name="Name_Last"
           maxLength={255}
+          autoComplete="family-name"
           required
         />
 
@@ -73,6 +90,7 @@ export default function PromotionForm({ campaign }: PromotionFormProps) {
           id={`${campaign}-email`}
           type="email"
           name="Email"
+          autoComplete="email"
           required
         />
 
@@ -85,19 +103,26 @@ export default function PromotionForm({ campaign }: PromotionFormProps) {
           phoneFormat="1"
           isCountryCodeEnabled="false"
           maxLength={20}
+          autoComplete="tel"
           required
         />
 
-        <label htmlFor={`${campaign}-promoCode`}>Promotional Code *</label>
-        <input
-          id={`${campaign}-promoCode`}
-          type="text"
-          name="SingleLine"
-          maxLength={255}
-          required
-        />
+        {showPromoCode && (
+  <>
+    <label htmlFor={`${campaign}-promoCode`}>
+      Promotional Code *
+    </label>
+    <input
+      id={`${campaign}-promoCode`}
+      type="text"
+      name="SingleLine"
+      maxLength={255}
+      required
+    />
+  </>
+)}
 
-        <button type="submit">Submit</button>
+<button type="submit">Explore My Options</button>
       </form>
     </div>
   );
