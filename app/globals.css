@@ -3997,7 +3997,293 @@ text-align: left;
   color: #FFFFFF;
 }
 
+
+/* =========================================================
+   PREFERRED RATE PROGRAM
+   ========================================================= */
+
+.preferred-rate-landing {
+  color: #393b3c;
+}
+
+/* BRAND */
+
+.preferred-rate-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 10px 0 20px;
+  font-family: "Century Gothic", "Montserrat", sans-serif;
+}
+
+.preferred-rate-brand-name {
+  color: #006738;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.preferred-rate-brand-divider {
+  width: 1px;
+  height: 28px;
+  background: #c8c8c8;
+}
+
+.preferred-rate-brand-program {
+  color: #393b3c;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* HERO COPY */
+
+.preferred-rate-hero-copy {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.preferred-rate-hero-copy h2 {
+  margin-bottom: 12px;
+  color: #006738;
+  font-family: "Century Gothic", "Montserrat", sans-serif;
+  font-size: 25px;
+}
+
+.preferred-rate-hero-copy p {
+  color: #393b3c;
+  font-family: "Montserrat", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.preferred-rate-form-loading {
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #393b3c;
+}
+
+/* PROGRAM DETAILS */
+
+.preferred-rate-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  padding: 55px 0;
+  align-items: start;
+}
+
+.preferred-rate-overview p {
+  color: #393b3c;
+  font-family: "Montserrat", sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.preferred-rate-requirements {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.preferred-rate-requirements li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #393b3c;
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.preferred-rate-eligibility-note {
+  margin-top: 22px;
+  color: #006738;
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* DISCLOSURES */
+
+.preferred-rate-disclosures {
+  padding: 55px 35px;
+  margin: 35px 0;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+  color: #393b3c;
+}
+
+.preferred-rate-terms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.preferred-rate-term {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 22px 14px;
+  background: #f5f8f6;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.preferred-rate-term-label {
+  color: #555;
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+}
+
+.preferred-rate-term strong {
+  color: #006738;
+  font-family: "Century Gothic", sans-serif;
+  font-size: 26px;
+}
+
+.preferred-rate-term > span:last-child:not(.preferred-rate-term-label) {
+  color: #555;
+  font-size: 12px;
+}
+
+.preferred-rate-example {
+  padding: 28px;
+  margin-top: 25px;
+  background: #f5f8f6;
+  border-radius: 12px;
+}
+
+.preferred-rate-example h3,
+.preferred-rate-lender-disclosure h3 {
+  margin: 0 0 15px;
+  color: #006738;
+  font-family: "Century Gothic", "Montserrat", sans-serif;
+  font-size: 20px;
+}
+
+.preferred-rate-example p,
+.preferred-rate-lender-disclosure p {
+  color: #393b3c;
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.preferred-rate-example-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.preferred-rate-example-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preferred-rate-example-grid span {
+  color: #555;
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+}
+
+.preferred-rate-example-grid strong {
+  color: #006738;
+  font-family: "Century Gothic", sans-serif;
+  font-size: 25px;
+}
+
+.preferred-rate-lender-disclosure {
+  padding-top: 30px;
+  margin-top: 30px;
+  border-top: 1px solid #e5e5e5;
+}
+
+/* Preferred Rate: text colors */
+
+.preferred-rate-landing .preferred-rate-copy,
+.preferred-rate-landing .preferred-rate-copy p,
+.preferred-rate-landing .preferred-rate-description,
+.preferred-rate-landing .preferred-rate-program p,
+.preferred-rate-landing .preferred-rate-disclosures,
+.preferred-rate-landing .preferred-rate-disclosures p,
+.preferred-rate-landing .preferred-rate-disclosures strong,
+.preferred-rate-landing .preferred-rate-eligibility-note {
+  color: #393b3c;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .preferred-rate-brand {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .preferred-rate-brand-name {
+    font-size: 20px;
+  }
+
+  .preferred-rate-brand-program {
+    font-size: 13px;
+  }
+
+  .champion-conversion-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .champion-highlights {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .preferred-rate-details {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 35px 0;
+  }
+
+  .champion-information-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .preferred-rate-disclosures {
+    padding: 35px 20px;
+  }
+
+  .preferred-rate-terms-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 @media(max-width:768px){
+
+   .preferred-rate-example-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .preferred-rate-example {
+    padding: 20px;
+  }
+
+  .champion-headline {
+    font-size: 32px;
+  }
 
     .header{
     display:flex;
