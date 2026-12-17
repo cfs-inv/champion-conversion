@@ -149,7 +149,7 @@ export const preferredRateData: Record<
     disclosures: {
       title: "Loan Terms and Disclosures",
       lenderStatement:
-        "Loans are made by CFS Investments, 300 N. Broadway, Santa Ana, CA 92701. California Financing Law License No. 60DBO-35846.",
+        "Loans are made by CFS Investments DBA Champion Cash Loans, 300 N. Broadway, Santa Ana, CA 92701. California Financing Law License No. 60DBO-35846.",
     },
   },
 
@@ -241,7 +241,7 @@ export const preferredRateData: Record<
     disclosures: {
       title: "Loan Terms and Disclosures",
       lenderStatement:
-        "Loans are made by Champion Financial Services Corporation, 1270 E Broadway Rd., Suite 208, Tempe, AZ 85282. Arizona License No. SF-1005405.",
+        "Loans are made by CFS Investments DBA Champion Cash Loans, 1270 E Broadway Rd., Suite 208, Tempe, AZ 85282. Arizona License No. SF-1005405.",
     },
   },
 };

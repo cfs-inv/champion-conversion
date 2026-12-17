@@ -21,8 +21,8 @@ export default function Footer({
     doNotSell: "Do not sell my info",
     consent: "Consent Preferences",
     hours: "Hours",
-    mondaySaturday: "Mon-Sat: 9am-7pm",
-    sunday: "Sun: 9am-5pm",
+    mondaySaturday: "Mon-Fri: 8am-6pm",
+    sunday: "Sat-Sun: 8am-3pm",
     contact: "Contact",
   },
 
@@ -36,8 +36,8 @@ export default function Footer({
     doNotSell: "No vender mi información",
     consent: "Preferencias de consentimiento",
     hours: "Horario",
-    mondaySaturday: "Lun-Sáb: 9am-7pm",
-    sunday: "Dom: 9am-5pm",
+    mondaySaturday: "Lun-Vie: 8am-6pm",
+    sunday: "Sáb-Dom: 8am-3pm",
     contact: "Contacto",
   },
 };

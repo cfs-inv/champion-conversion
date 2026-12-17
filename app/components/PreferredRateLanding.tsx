@@ -77,8 +77,8 @@ export default function PreferredRateLanding({
 
   <div className="champion-contact">
     <span>Questions about your application?</span>
-    <a href="tel:+18887981970">
-      ☎ CALL US (888) 798-1970
+    <a href="tel:+18559959050">
+      ☎ CALL US (855) 995-9050
     </a>
   </div>
 
@@ -143,10 +143,12 @@ export default function PreferredRateLanding({
                   }
                 >
                   <LoanForm
-                    slug={formSlug}
-                    lang="en"
-                    attribution={data.attribution}
-                  />
+  slug={formSlug}
+  lang="en"
+  defaultState={state}
+  allowedStates={[state]}
+  attribution={data.attribution}
+/>
                 </Suspense>
               </div>
             </div>

@@ -7,9 +7,13 @@ export default function LoanForm({
   slug,
   attribution,
   lang = "en",
+  defaultState,
+  allowedStates,
 }: {
   slug?: string;
   lang?: "en" | "es";
+  defaultState?: string;
+  allowedStates?: string[];
   attribution?: {
     partner?: string;
     brand?: string;
@@ -85,6 +89,20 @@ export default function LoanForm({
       "Por favor completa la información del vehículo y acepta los términos.",
   },
 };
+
+const allStates = [
+  "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL",
+  "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY",
+  "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO",
+  "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC",
+  "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD",
+  "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI",
+  "WY",
+];
+
+const visibleStates = allowedStates
+  ? allStates.filter((state) => allowedStates.includes(state))
+  : allStates;
 
 
 const modelLooksLikeAddress = (value: string) => {
@@ -233,59 +251,19 @@ if (modelLooksLikeAddress(model)) {
         <input name="Email" placeholder={t.email} type="email" />
         <input name="PhoneNumber_countrycode" placeholder={t.phone} />
 
-        <select name="Dropdown" 
-          aria-label="Select State">
-          <option value="">{t.selectState}</option>
-          <option value="AK">AK</option>
-          <option value="AZ">AZ</option>
-          <option value="AR">AR</option>
-          <option value="CA">CA</option>
-          <option value="CO">CO</option>
-          <option value="CT">CT</option>
-          <option value="DE">DE</option>
-          <option value="FL">FL</option>
-          <option value="GA">GA</option>
-          <option value="HI">HI</option>
-          <option value="ID">ID</option>
-          <option value="IL">IL</option>
-          <option value="IN">IN</option>
-          <option value="IA">IA</option>
-          <option value="KS">KS</option>
-          <option value="KY">KY</option>
-          <option value="LA">LA</option>
-          <option value="ME">ME</option>
-          <option value="MD">MD</option>
-          <option value="MA">MA</option>
-          <option value="MI">MI</option>
-          <option value="MN">MN</option>
-          <option value="MS">MS</option>
-          <option value="MO">MO</option>
-          <option value="MT">MT</option>
-          <option value="NE">NE</option>
-          <option value="NV">NV</option>
-          <option value="NH">NH</option>
-          <option value="NJ">NJ</option>
-          <option value="NM">NM</option>
-          <option value="NY">NY</option>
-          <option value="NC">NC</option>
-          <option value="ND">ND</option>
-          <option value="OH">OH</option>
-          <option value="OK">OK</option>
-          <option value="OR">OR</option>
-          <option value="PA">PA</option>
-          <option value="RI">RI</option>
-          <option value="SC">SC</option>
-          <option value="SD">SD</option>
-          <option value="TN">TN</option>
-          <option value="TX">TX</option>
-          <option value="UT">UT</option>
-          <option value="VT">VT</option>
-          <option value="VA">VA</option>
-          <option value="WA">WA</option>
-          <option value="WV">WV</option>
-          <option value="WI">WI</option>
-          <option value="WY">WY</option>
-        </select>
+        <select
+  name="Dropdown"
+  aria-label="Select State"
+  defaultValue={defaultState ?? ""}
+>
+  <option value="">{t.selectState}</option>
+
+  {visibleStates.map((state) => (
+    <option key={state} value={state}>
+      {state}
+    </option>
+  ))}
+</select>
 
         <input name="Number" type="text" placeholder={t.zipCode} />
 
